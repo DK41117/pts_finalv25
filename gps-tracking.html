@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GPS Tracking & Fleet Solutions | Precision Tech Solutions</title>
+<meta name="description" content="Professional GPS tracking installation in Curaçao and the Netherlands. Live tracking, G-force monitoring, CAN-bus integration, fuel monitoring, geofencing, and route history for fleets of any size." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+/* GPS PAGE LOCAL STYLES */
+#gps-hero{padding:180px 5vw 90px;background:var(--navy);color:#fff;position:relative;overflow:hidden}
+#gps-hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 380px at 80% 0%,rgba(0,183,255,.18),transparent 60%),
+  radial-gradient(500px 300px at 0% 100%,rgba(0,183,255,.08),transparent 70%);
+  pointer-events:none}
+#gps-hero .wrap{max-width:1240px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+#gps-hero .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(0,183,255,.12);color:var(--cyan);border:1px solid var(--border-cyan);padding:7px 14px;border-radius:999px;font-size:.78rem;font-weight:600;margin-bottom:18px}
+#gps-hero .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+#gps-hero h1{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:800;letter-spacing:-.025em;line-height:1.04;margin-bottom:20px}
+#gps-hero h1 em{font-style:normal;color:var(--cyan)}
+#gps-hero p.lead{font-size:1.12rem;color:#cbd6e8;max-width:560px;margin-bottom:28px;line-height:1.6}
+#gps-hero .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+#gps-hero .mini-stats{display:flex;gap:28px;flex-wrap:wrap;padding-top:24px;border-top:1px solid rgba(255,255,255,.08)}
+#gps-hero .mini-stats div b{display:block;font-size:1.6rem;font-weight:800;color:#fff;letter-spacing:-.02em}
+#gps-hero .mini-stats div span{font-size:.78rem;color:#8fa3c0;text-transform:uppercase;letter-spacing:.08em}
+
+/* Tracker mockup card */
+.tracker-card{background:linear-gradient(155deg,#0f2952 0%,#0a1e3e 100%);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:30px;box-shadow:0 25px 70px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.tracker-card::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.4}
+.tc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
+.tc-head h4{font-size:.92rem;color:#fff;font-weight:600;margin-bottom:4px}
+.tc-head p{font-size:.74rem;color:#8fa3c0;letter-spacing:.04em;text-transform:uppercase}
+.tc-live{display:flex;align-items:center;gap:7px;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.32);padding:5px 11px;border-radius:999px;font-size:.7rem;color:#4ade80;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.tc-live .ld{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 1.6s infinite}
+.tc-map{background:#0a1832;border:1px solid rgba(255,255,255,.06);border-radius:14px;height:190px;position:relative;overflow:hidden;margin-bottom:18px}
+.tc-map::before{content:"";position:absolute;inset:0;background-image:
+  linear-gradient(rgba(0,183,255,.06) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(0,183,255,.06) 1px,transparent 1px);
+  background-size:24px 24px}
+.tc-route{position:absolute;inset:0}
+.tc-pin{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan),0 0 0 6px rgba(0,183,255,.14);transform:translate(-50%,-50%)}
+.tc-pin.start{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.tc-pin.end{animation:pulse 2s infinite}
+.tc-metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.tc-metric{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px 11px}
+.tc-metric span{font-size:.66rem;color:#8fa3c0;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:4px}
+.tc-metric b{font-size:1.05rem;color:#fff;font-weight:700;letter-spacing:-.01em}
+.tc-metric b em{font-style:normal;color:var(--cyan);font-size:.7rem;font-weight:500;margin-left:3px}
+
+/* Features grid */
+#features{padding:90px 5vw;background:var(--bg)}
+#features .container{max-width:1240px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:60px}
+.section-header .eyebrow-light{display:inline-block;background:rgba(0,183,255,.08);color:var(--cyan-deep);padding:6px 14px;border-radius:999px;font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.section-header h2{font-size:clamp(1.9rem,3.4vw,2.8rem);font-weight:800;color:var(--navy);letter-spacing:-.025em;line-height:1.1;margin-bottom:14px}
+.section-header p{font-size:1.05rem;color:var(--text-muted);max-width:620px;margin:0 auto;line-height:1.6}
+
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feature-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:32px 28px;transition:all .25s ease;position:relative;overflow:hidden}
+.feature-card:hover{border-color:var(--border-cyan);transform:translateY(-3px);box-shadow:0 14px 36px rgba(11,31,58,.08)}
+.feature-card::after{content:"";position:absolute;top:0;left:0;width:0;height:3px;background:var(--cyan);transition:width .35s ease}
+.feature-card:hover::after{width:100%}
+.feature-icon{
+  width:62px;height:62px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#e8f5ff 0%,#d4ebff 60%,#bfdfff 100%);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:22px;
+  position:relative;
+  box-shadow:0 4px 14px rgba(0,150,214,.12),inset 0 1px 0 rgba(255,255,255,.6);
+  transition:all .3s ease;
+}
+.feature-icon::before{
+  content:"";position:absolute;inset:-2px;
+  border-radius:18px;
+  background:linear-gradient(135deg,rgba(0,183,255,.3),transparent 60%);
+  z-index:-1;opacity:0;transition:opacity .3s;
+}
+.feature-card:hover .feature-icon{
+  transform:translateY(-2px) scale(1.04);
+  box-shadow:0 8px 22px rgba(0,150,214,.22),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.feature-card:hover .feature-icon::before{opacity:1}
+.feature-icon svg{
+  width:30px;height:30px;
+  color:var(--cyan-deep);
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:color .3s;
+}
+.feature-card:hover .feature-icon svg{color:var(--navy)}
+.feature-card h3{font-size:1.18rem;font-weight:700;color:var(--navy);margin-bottom:10px;letter-spacing:-.01em}
+.feature-card p{font-size:.94rem;color:var(--text-muted);line-height:1.62;margin-bottom:14px}
+.feature-card ul{list-style:none;padding:0}
+.feature-card ul li{position:relative;padding-left:20px;font-size:.86rem;color:var(--text);margin-bottom:6px;line-height:1.5}
+.feature-card ul li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;background:var(--cyan);border-radius:2px;transform:rotate(45deg)}
+
+/* CAN-bus section */
+#canbus{padding:100px 5vw;background:var(--navy);color:#fff;position:relative;overflow:hidden}
+#canbus::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 100% 50%,rgba(0,183,255,.12),transparent 60%);pointer-events:none}
+#canbus .canbus-wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+#canbus .eyebrow{display:inline-block;background:rgba(0,183,255,.14);color:var(--cyan);border:1px solid var(--border-cyan);padding:6px 14px;border-radius:999px;font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
+#canbus h2{font-size:clamp(1.9rem,3.4vw,2.8rem);font-weight:800;letter-spacing:-.025em;line-height:1.08;margin-bottom:18px}
+#canbus h2 em{font-style:normal;color:var(--cyan)}
+#canbus p.lead{font-size:1.05rem;color:#cbd6e8;line-height:1.65;margin-bottom:28px}
+.canbus-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.canbus-item{display:flex;gap:11px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:13px 14px}
+.canbus-item svg{width:18px;height:18px;stroke:var(--cyan);fill:none;stroke-width:2;flex-shrink:0;margin-top:1px}
+.canbus-item span{font-size:.88rem;color:#e2e8f0;font-weight:500}
+
+.canbus-visual{background:linear-gradient(155deg,#0f2952 0%,#0a1e3e 100%);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:34px;position:relative;overflow:hidden}
+.cv-title{font-size:.76rem;color:#8fa3c0;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.cv-sub{font-size:1.05rem;color:#fff;font-weight:600;margin-bottom:24px}
+.cv-stack{display:flex;flex-direction:column;gap:11px}
+.cv-row{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px 15px}
+.cv-row .left{display:flex;gap:11px;align-items:center}
+.cv-row .ico{width:30px;height:30px;border-radius:8px;background:rgba(0,183,255,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cv-row .ico svg{width:15px;height:15px;stroke:var(--cyan);fill:none;stroke-width:2}
+.cv-row .label{font-size:.83rem;color:#cbd6e8;font-weight:500}
+.cv-row .val{font-size:.92rem;color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.cv-row .val em{font-style:normal;color:#4ade80;font-size:.72rem;margin-left:6px;font-weight:500}
+
+/* Vehicles section */
+#vehicles{padding:90px 5vw;background:var(--bg-alt)}
+#vehicles .container{max-width:1240px;margin:0 auto}
+.vehicle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.vehicle-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px 20px;text-align:center;transition:all .2s ease}
+.vehicle-card:hover{border-color:var(--border-cyan);transform:translateY(-2px)}
+.vehicle-icon{width:54px;height:54px;margin:0 auto 14px;border-radius:13px;background:linear-gradient(135deg,#eaf6ff 0%,#dfeeff 100%);display:flex;align-items:center;justify-content:center}
+.vehicle-icon svg{width:28px;height:28px;stroke:var(--cyan-deep);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vehicle-card h4{font-size:.98rem;font-weight:700;color:var(--navy);margin-bottom:6px}
+.vehicle-card p{font-size:.82rem;color:var(--text-muted);line-height:1.5}
+
+/* Install Process */
+#install-process{padding:90px 5vw;background:var(--bg)}
+#install-process .container{max-width:1100px;margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px;position:relative}
+.steps::before{content:"";position:absolute;top:30px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,var(--border) 0%,var(--cyan) 50%,var(--border) 100%);z-index:0}
+.step{background:var(--bg);text-align:center;padding:0 12px;position:relative;z-index:1}
+.step-num{width:60px;height:60px;margin:0 auto 16px;border-radius:50%;background:#fff;border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;color:var(--cyan-deep);box-shadow:0 6px 18px rgba(0,183,255,.18)}
+.step h4{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:8px}
+.step p{font-size:.84rem;color:var(--text-muted);line-height:1.55}
+
+/* Final CTA */
+#gps-cta{padding:100px 5vw;background:linear-gradient(135deg,var(--navy) 0%,#091a32 100%);color:#fff;text-align:center;position:relative;overflow:hidden}
+#gps-cta::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 50% 0%,rgba(0,183,255,.16),transparent 60%);pointer-events:none}
+#gps-cta .wrap{max-width:760px;margin:0 auto;position:relative;z-index:1}
+#gps-cta h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.025em;line-height:1.1;margin-bottom:18px}
+#gps-cta h2 em{font-style:normal;color:var(--cyan)}
+#gps-cta p{font-size:1.08rem;color:#cbd6e8;margin-bottom:32px;line-height:1.6}
+#gps-cta .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* Responsive */
+@media(max-width:980px){
+  #gps-hero .wrap{grid-template-columns:1fr;gap:40px}
+  #canbus .canbus-wrap{grid-template-columns:1fr;gap:40px}
+  .feature-grid{grid-template-columns:1fr 1fr}
+  .vehicle-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:34px}
+  .steps::before{display:none}
+}
+@media(max-width:600px){
+  #gps-hero{padding:120px 5vw 70px}
+  .feature-grid{grid-template-columns:1fr}
+  .canbus-list{grid-template-columns:1fr}
+  .vehicle-grid{grid-template-columns:1fr 1fr}
+  .tc-metrics{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<!-- TOP BANNER -->
+<div class="top-banner" role="banner">
+  <span class="top-banner-text">
+    <span class="pulse-dot"></span>
+    <span class="accent">PRECISION TECH SOLUTIONS</span>
+    <span class="sep">|</span>
+    <span class="tagline">Vehicle technology, precisely installed</span>
+  </span>
+</div>
+
+
+<!-- DRAWER OVERLAY -->
+<div class="nav-drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+<nav class="nav-drawer" id="navDrawer" aria-label="Mobile navigation" aria-hidden="true">
+  <div class="nd-label">Navigation</div>
+  <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home</a>
+  <a href="gps-trackers.html" class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>GPS Trackers</a>
+  <a href="dashcams.html"><svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7zM2 5h13v14H2z"/></svg>Dashcams</a>
+  <a href="fleet-solutions.html"><svg viewBox="0 0 24 24"><path d="M3 17h4V7h7v10h6l-2 4H5z"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg>Fleet Solutions</a>
+  <a href="installation.html"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>Installation</a>
+  <a href="contact.html"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Contact</a>
+  <a href="cart.html"><svg viewBox="0 0 24 24"><path d="M3 3h2l3 12h12l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Cart</a>
+  <a href="contact.html" class="nd-cta" onclick="closeDrawer()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Request Quote
+  </a>
+</nav>
+
+<nav class="topnav" aria-label="Main navigation">
+  <a href="index.html" class="logo">
+    <img src="PTS_logo_blue.png" alt="Precision Tech Solutions" class="logo-img">
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="gps-trackers.html" class="active">GPS Trackers</a>
+    <a href="dashcams.html">Dashcams</a>
+    <a href="fleet-solutions.html">Fleet Solutions</a>
+    <a href="installation.html">Installation</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-right">
+    <a href="contact.html" class="nav-book">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Request Quote
+    </a>
+    <a href="cart.html" class="nav-cart" aria-label="Cart">
+      <svg viewBox="0 0 24 24"><path d="M3 3h2l3 12h12l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+      <span class="nav-cart-count" data-count="0">0</span>
+    </a>
+    <button class="burger" id="burgerBtn" onclick="toggleDrawer()" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- TOP NAV -->
+<!-- HERO -->
+<section id="gps-hero">
+  <div class="wrap">
+    <div class="fade-up">
+      <div class="eyebrow"><span class="dot"></span>GPS Tracking &amp; Fleet Solutions</div>
+      <h1>Know where every vehicle is. <em>Down to the second.</em></h1>
+      <p class="lead">Professional GPS installation, live tracking, and fleet intelligence — for one car or a hundred. Hardware that doesn't fail, software that doesn't lie.</p>
+      <div class="hero-ctas">
+        <a href="contact.html" class="btn-primary">
+          Request a quote
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="pricing.html" class="btn-outline">See pricing</a>
+      </div>
+      <div class="mini-stats">
+        <div><b>500+</b><span>Vehicles tracked</span></div>
+        <div><b>4G LTE</b><span>Real-time data</span></div>
+        <div><b>24/7</b><span>Live monitoring</span></div>
+      </div>
+    </div>
+    <div class="fade-up d2">
+      <div class="tracker-card">
+        <div class="tc-head">
+          <div>
+            <h4>Fleet 002 · Toyota Hilux</h4>
+            <p>VEHICLE ID · TR-7841</p>
+          </div>
+          <div class="tc-live"><span class="ld"></span>Live</div>
+        </div>
+        <div class="tc-map">
+          <svg class="tc-route" viewBox="0 0 400 190" preserveAspectRatio="none">
+            <path d="M30 150 Q 110 80, 180 100 T 370 50" fill="none" stroke="#00B7FF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 4" opacity=".8"/>
+          </svg>
+          <div class="tc-pin start" style="left:8%;top:79%"></div>
+          <div class="tc-pin end" style="left:92%;top:26%"></div>
+        </div>
+        <div class="tc-metrics">
+          <div class="tc-metric">
+            <span>Speed</span>
+            <b>54 <em>km/h</em></b>
+          </div>
+          <div class="tc-metric">
+            <span>Engine</span>
+            <b>ON <em>· 38°C</em></b>
+          </div>
+          <div class="tc-metric">
+            <span>Fuel</span>
+            <b>68 <em>%</em></b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="eyebrow-light">Capabilities</span>
+      <h2>Everything you need to run a fleet — installed and ready.</h2>
+      <p>From a single van to a 50-vehicle operation, we install and connect the hardware so your tracking platform actually works the day we leave.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 28c-6-6-10-11-10-16a10 10 0 0120 0c0 5-4 10-10 16z"/>
+            <circle cx="16" cy="12" r="3.5" fill="currentColor" stroke="none"/>
+            <path d="M3 22c2-1 5-2 8-2M29 22c-2-1-5-2-8-2" opacity=".4"/>
+          </svg>
+        </div>
+        <h3>Live tracking</h3>
+        <p>See every vehicle's location, heading, and speed in real time on any device.</p>
+        <ul>
+          <li>4G LTE position updates</li>
+          <li>5-second refresh interval</li>
+          <li>Web and mobile dashboard</li>
+        </ul>
+      </div>
+      <div class="feature-card fade-up d1">
+        <div class="feature-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 22a11 11 0 0122 0"/>
+            <path d="M16 22l5-7" stroke-width="2.2"/>
+            <circle cx="16" cy="22" r="1.8" fill="currentColor" stroke="none"/>
+            <path d="M7 22h2M23 22h2M16 12v2" opacity=".5"/>
+            <path d="M9 16l1.3 1M23 16l-1.3 1" opacity=".5"/>
+          </svg>
+        </div>
+        <h3>G-force monitoring</h3>
+        <p>Detect harsh braking, sharp acceleration, and impact events the moment they happen.</p>
+        <ul>
+          <li>Driver behavior scoring</li>
+          <li>Accident alerts</li>
+          <li>Insurance-grade reports</li>
+        </ul>
+      </div>
+      <div class="feature-card fade-up d2">
+        <div class="feature-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8l8-3 12 4-2 14-10 4-9-4z" stroke-dasharray="2 2.5"/>
+            <path d="M16 13a3 3 0 100 6 3 3 0 000-6z" fill="currentColor" stroke="none"/>
+            <path d="M16 19v3" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>Geofencing</h3>
+        <p>Define zones on the map. Get alerts when vehicles enter or leave them.</p>
+        <ul>
+          <li>Unlimited zones</li>
+          <li>Entry / exit notifications</li>
+          <li>Time-based rules</li>
+        </ul>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 7c4 0 4 6 0 6s-4 6 0 6h14c4 0 4-6 0-6" stroke-dasharray="2 2.5"/>
+            <circle cx="7" cy="7" r="2.5" fill="currentColor" stroke="none"/>
+            <circle cx="25" cy="25" r="2.5" fill="currentColor" stroke="none"/>
+            <path d="M21 19h4M23 17v4" opacity=".5"/>
+          </svg>
+        </div>
+        <h3>Route history</h3>
+        <p>Every trip recorded and playable. Search by date, vehicle, or driver — instantly.</p>
+        <ul>
+          <li>90+ days of history</li>
+          <li>Trip-by-trip breakdown</li>
+          <li>Exportable reports</li>
+        </ul>
+      </div>
+      <div class="feature-card fade-up d1">
+        <div class="feature-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 28V8a2 2 0 012-2h10a2 2 0 012 2v20"/>
+            <path d="M4 28h18"/>
+            <rect x="9" y="10" width="8" height="6" rx="1"/>
+            <path d="M20 14h3a2 2 0 012 2v6a2 2 0 002 2h0a2 2 0 002-2V12l-3-3"/>
+            <circle cx="13" cy="22" r="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <h3>Fuel monitoring</h3>
+        <p>Track fuel level and consumption directly from the vehicle's CAN-bus system.</p>
+        <ul>
+          <li>Live fuel level</li>
+          <li>Fill / drain detection</li>
+          <li>Consumption per trip</li>
+        </ul>
+      </div>
+      <div class="feature-card fade-up d2">
+        <div class="feature-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="10" width="16" height="14" rx="2"/>
+            <path d="M12 6v4M16 6v4M20 6v4"/>
+            <path d="M12 28v-4M16 28v-4M20 28v-4"/>
+            <circle cx="13" cy="17" r="1.2" fill="currentColor" stroke="none"/>
+            <circle cx="19" cy="17" r="1.2" fill="currentColor" stroke="none"/>
+            <path d="M14 17h4" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>CAN-bus integration</h3>
+        <p>Read engine data, mileage, RPM, and dozens of other parameters straight from the vehicle.</p>
+        <ul>
+          <li>Engine on/off detection</li>
+          <li>Odometer sync</li>
+          <li>Diagnostic codes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAN-BUS SECTION -->
+<section id="canbus">
+  <div class="canbus-wrap">
+    <div class="fade-up">
+      <span class="eyebrow">CAN-bus Connection</span>
+      <h2>The vehicle already <em>knows</em> what it's doing. We just translate it.</h2>
+      <p class="lead">CAN-bus is the language modern vehicles use to talk to themselves. By tapping in, we expose data that would otherwise stay hidden — without disabling a single factory function.</p>
+      <div class="canbus-list">
+        <div class="canbus-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Engine status &amp; RPM</span>
+        </div>
+        <div class="canbus-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Odometer / mileage</span>
+        </div>
+        <div class="canbus-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Fuel level &amp; consumption</span>
+        </div>
+        <div class="canbus-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Coolant temperature</span>
+        </div>
+        <div class="canbus-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Door &amp; ignition state</span>
+        </div>
+        <div class="canbus-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Seatbelt &amp; lights</span>
+        </div>
+        <div class="canbus-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Diagnostic trouble codes</span>
+        </div>
+        <div class="canbus-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Driver behavior signals</span>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up d2">
+      <div class="canbus-visual">
+        <div class="cv-title">VEHICLE BUS · LIVE READOUT</div>
+        <div class="cv-sub">Toyota Hilux · TR-7841</div>
+        <div class="cv-stack">
+          <div class="cv-row">
+            <div class="left">
+              <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+              <span class="label">Engine RPM</span>
+            </div>
+            <span class="val">2,140 <em>idle+</em></span>
+          </div>
+          <div class="cv-row">
+            <div class="left">
+              <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 22h12V8l-6-6H3z"/></svg></div>
+              <span class="label">Fuel level</span>
+            </div>
+            <span class="val">68% <em>stable</em></span>
+          </div>
+          <div class="cv-row">
+            <div class="left">
+              <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+              <span class="label">Odometer</span>
+            </div>
+            <span class="val">84,237 km</span>
+          </div>
+          <div class="cv-row">
+            <div class="left">
+              <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg></div>
+              <span class="label">Coolant temp</span>
+            </div>
+            <span class="val">87°C <em>nominal</em></span>
+          </div>
+          <div class="cv-row">
+            <div class="left">
+              <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+              <span class="label">Ignition</span>
+            </div>
+            <span class="val">ON <em>locked</em></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VEHICLE TYPES -->
+<section id="vehicles">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="eyebrow-light">Compatibility</span>
+      <h2>Built for any vehicle you operate.</h2>
+      <p>We've installed in everything from delivery scooters to construction equipment. If it has wheels and electricity, we can track it.</p>
+    </div>
+    <div class="vehicle-grid">
+      <div class="vehicle-card fade-up">
+        <div class="vehicle-photo">
+          <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80&auto=format&fit=crop" alt="Black BMW sedan side profile" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('photo-fallback');" data-label="Black BMW sedan side profile" />
+        </div>
+        <h4>Cars &amp; Sedans</h4>
+        <p>Personal and company vehicles</p>
+      </div>
+      <div class="vehicle-card fade-up d1">
+        <div class="vehicle-photo">
+          <img src="https://images.unsplash.com/photo-1610820438338-ddab27b9fcf7?w=600&q=80&auto=format&fit=crop" alt="White delivery van for fleet operations" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('photo-fallback');" data-label="White delivery van for fleet operations" />
+        </div>
+        <h4>Vans &amp; Trucks</h4>
+        <p>Delivery and logistics fleets</p>
+      </div>
+      <div class="vehicle-card fade-up d2">
+        <div class="vehicle-photo">
+          <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=600&q=80&auto=format&fit=crop" alt="Sport motorcycle side view" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('photo-fallback');" data-label="Sport motorcycle side view" />
+        </div>
+        <h4>Motorcycles</h4>
+        <p>Bikes, scooters, mopeds</p>
+      </div>
+      <div class="vehicle-card fade-up d3">
+        <div class="vehicle-photo">
+          <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=600&q=80&auto=format&fit=crop" alt="Yellow construction excavator heavy equipment" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('photo-fallback');" data-label="Yellow construction excavator heavy equipment" />
+        </div>
+        <h4>Heavy Equipment</h4>
+        <p>Construction &amp; industrial</p>
+      </div>
+      <div class="vehicle-card fade-up d4">
+        <div class="vehicle-photo">
+          <img src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=600&q=80&auto=format&fit=crop" alt="Boat vessel on water" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('photo-fallback');" data-label="Boat vessel on water" />
+        </div>
+        <h4>Vessels &amp; Boats</h4>
+        <p>Marine tracking solutions</p>
+      </div>
+      <div class="vehicle-card fade-up d5">
+        <div class="vehicle-photo">
+          <img src="https://images.unsplash.com/photo-1559038465-e0ca2910a5b1?w=600&q=80&auto=format&fit=crop" alt="Modern white SUV side profile" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('photo-fallback');" data-label="Modern white SUV side profile" />
+        </div>
+        <h4>SUVs &amp; Pickups</h4>
+        <p>Off-road and utility vehicles</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL PROCESS -->
+<section id="install-process">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="eyebrow-light">Installation Service</span>
+      <h2>From appointment to active tracking in one visit.</h2>
+      <p>We come to you, or you come to us. Either way — the device leaves online, configured, and confirmed working before we close the hood.</p>
+    </div>
+    <div class="steps">
+      <div class="step fade-up">
+        <div class="step-num">1</div>
+        <h4>Schedule</h4>
+        <p>Book online or via WhatsApp. Same-week slots usually available.</p>
+      </div>
+      <div class="step fade-up d1">
+        <div class="step-num">2</div>
+        <h4>Install</h4>
+        <p>Hidden, factory-clean wiring. Average 45 minutes per vehicle.</p>
+      </div>
+      <div class="step fade-up d2">
+        <div class="step-num">3</div>
+        <h4>Activate</h4>
+        <p>Device tested, calibrated, and confirmed reporting to your platform.</p>
+      </div>
+      <div class="step fade-up d3">
+        <div class="step-num">4</div>
+        <h4>Handover</h4>
+        <p>Quick walkthrough of the dashboard. Done in 5 minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="gps-cta">
+  <div class="wrap">
+    <h2 class="fade-up">Ready to put your fleet <em>on the map?</em></h2>
+    <p class="fade-up d1">Request a quote tailored to your vehicle count and use case. We'll respond within one business day.</p>
+    <div class="ctas fade-up d2">
+      <a href="contact.html" class="btn-primary">
+        Request a quote
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="https://wa.me/59996655017" class="btn-wa">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2A10 10 0 002 12c0 1.7.4 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3.1 1.2 4.7 1.2A10 10 0 1012 2"/></svg>
+        WhatsApp us
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="PTS_logo_blue.png" alt="Precision Tech Solutions" class="logo-img">
+        </a>
+        <p>Your professional installation partner for GPS, dashcams, infotainment, lighting and sound systems.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Services</h5>
+          <a href="gps-tracking.html">GPS Tracking</a>
+          <a href="services.html#dashcam">Dashcam Installation</a>
+          <a href="services.html#carplay">CarPlay &amp; Android Auto</a>
+          <a href="services.html#sound">Sound Systems</a>
+          <a href="services.html#lighting">Lighting &amp; LED</a>
+          <a href="gps-tracking.html#canbus">CAN-bus Connection</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="about.html">About Us</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="contact.html">Contact</a>
+          <a href="contact.html">Request Quote</a>
+        </div>
+        <div class="footer-col">
+          <h5>Reach us</h5>
+          <a href="https://wa.me/59996655017">WhatsApp</a>
+          <a href="mailto:info@precisiontsolutions.com">Email</a>
+          <a href="about.html">Locations</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span class="fl-name">Precision Tech Solutions</span>
+      <span>KVK: 93809743</span>
+      <span class="fl-sep">·</span>
+      <span>VAT: NL005044702B60</span>
+      <span class="fl-sep">·</span>
+      <a href="mailto:info@precisiontsolutions.com">info@precisiontsolutions.com</a>
+      <span class="fl-sep">·</span>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p class="footer-disclaimer">Precision Tech Solutions is a registered company providing GPS tracking and fleet management solutions.</p>
+    <div class="footer-bottom">
+      <p>© 2026 Precision Tech Solutions. All rights reserved.</p>
+      <div class="status-badge"><span class="status-dot"></span>Available for appointments</div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="shop.js"></script>
+<!-- Floating WhatsApp button -->
+<a class="wa-float" href="https://wa.me/59996655017" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <span class="wa-label">Chat with us</span>
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4C8.7 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</a>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="description" content="GPS Trackers — OBD, hardwired, fleet and decoy systems. Real-time tracking for your vehicles. In-stock delivery with on-site installation.">
+<title>GPS Trackers — Precision Tech Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="top-banner" role="banner">
+  <span class="top-banner-text">
+    <span class="pulse-dot"></span>
+    <span class="accent">PRECISION TECH SOLUTIONS</span>
+    <span class="sep">|</span>
+    <span class="tagline">GPS · Dashcams · Fleet Solutions</span>
+  </span>
+</div>
+
+<div class="nav-drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+<nav class="nav-drawer" id="navDrawer" aria-label="Mobile navigation" aria-hidden="true">
+  <div class="nd-label">Navigation</div>
+  <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home</a>
+  <a href="gps-trackers.html" class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>GPS Trackers</a>
+  <a href="dashcams.html"><svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7zM2 5h13v14H2z"/></svg>Dashcams</a>
+  <a href="fleet-solutions.html"><svg viewBox="0 0 24 24"><path d="M3 17h4V7h7v10h6l-2 4H5z"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg>Fleet Solutions</a>
+  <a href="installation.html"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>Installation</a>
+  <a href="contact.html"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Contact</a>
+  <a href="cart.html"><svg viewBox="0 0 24 24"><path d="M3 3h2l3 12h12l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Cart</a>
+  <a href="contact.html" class="nd-cta" onclick="closeDrawer()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Request Quote
+  </a>
+</nav>
+
+<nav class="topnav" aria-label="Main navigation">
+  <a href="index.html" class="logo">
+    <img src="PTS_logo_blue.png" alt="Precision Tech Solutions" class="logo-img">
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="gps-trackers.html" class="active">GPS Trackers</a>
+    <a href="dashcams.html">Dashcams</a>
+    <a href="fleet-solutions.html">Fleet Solutions</a>
+    <a href="installation.html">Installation</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-right">
+    <a href="contact.html" class="nav-book">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Request Quote
+    </a>
+    <a href="cart.html" class="nav-cart" aria-label="Cart">
+      <svg viewBox="0 0 24 24"><path d="M3 3h2l3 12h12l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+      <span class="nav-cart-count" data-count="0">0</span>
+    </a>
+    <button class="burger" id="burgerBtn" onclick="toggleDrawer()" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- CATEGORY HERO -->
+<section class="cat-hero">
+  <div class="ch-bg"></div>
+  <div class="cat-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a> <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg> <span>GPS Trackers</span></div>
+    <h1>GPS Trackers <em>for every vehicle</em></h1>
+    <p>From plug & play OBD trackers to professionally installed stealth systems. Real-time tracking for private customers, rental companies and transport businesses — with the right hardware for every use case.</p>
+  </div>
+</section>
+
+<!-- SUBCATEGORY BAR -->
+<div class="subcat-bar">
+  <div class="subcat-inner" id="subcatBar"></div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="shop-sec">
+  <div class="shop-sec-inner">
+    <!-- DELIVERY POLICY -->
+    <div class="delivery-policy">
+      <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      <div class="delivery-policy-text">
+        <strong>Delivery</strong>
+        <div class="dp-row"><strong>Netherlands:</strong> all products available and shipped quickly.</div>
+        <div class="dp-row"><strong>Curaçao:</strong> the Relay 4G Tracker is in stock. All other products are available to order with an estimated delivery time of 1 to 3 weeks.</div>
+        <div class="dp-row">All prices are shown in euro (€) for the Netherlands and Caribbean guilder (XCG) for Curaçao. Prices excl. VAT.</div>
+      </div>
+    </div>
+    <!-- HERO PRODUCT — shown only when no subcategory filter is applied -->
+    <div id="heroProduct" style="margin-bottom:2.4rem"></div>
+    <div class="product-grid cols-4" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE PTS (mini) -->
+<section id="why-pts">
+  <div class="pts-bg"></div>
+  <div class="why-inner">
+    <div class="why-head">
+      <div class="tag center fade-up">Not sure which one?</div>
+      <h2 class="fade-up d1">We help you choose</h2>
+      <p class="fade-up d2">Too many choices? Our specialists will help you decide. Tell us what you want to track and why, and we'll recommend the right system.</p>
+    </div>
+    <div style="text-align:center">
+      <a href="contact.html" class="btn-primary fade-up d3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        Get personal advice
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="PTS_logo_blue.png" alt="Precision Tech Solutions" class="logo-img">
+        </a>
+        <p>Your professional partner for GPS trackers, dashcams and complete fleet solutions — with installation.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Shop</h5>
+          <a href="gps-trackers.html">GPS Trackers</a>
+          <a href="dashcams.html">Dashcams</a>
+          <a href="fleet-solutions.html">Fleet Solutions</a>
+          <a href="cart.html">Cart</a>
+        </div>
+        <div class="footer-col">
+          <h5>Service</h5>
+          <a href="installation.html">Installation</a>
+          <a href="services.html">All services</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="contact.html">Request quote</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="about.html">About us</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://wa.me/59996655017">WhatsApp</a>
+          <a href="mailto:info@precisiontsolutions.com">Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span class="fl-name">Precision Tech Solutions</span>
+      <span>KVK: 93809743</span>
+      <span class="fl-sep">·</span>
+      <span>VAT: NL005044702B60</span>
+      <span class="fl-sep">·</span>
+      <a href="mailto:info@precisiontsolutions.com">info@precisiontsolutions.com</a>
+      <span class="fl-sep">·</span>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p class="footer-disclaimer">Precision Tech Solutions is a registered company providing GPS tracking and fleet management solutions.</p>
+    <div class="footer-bottom">
+      <p>© 2026 Precision Tech Solutions. All rights reserved.</p>
+      <div class="status-badge"><span class="status-dot"></span>Available for appointments</div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/59996655017" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <span class="wa-label">Chat with us</span>
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4C8.7 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</a>
+
+<script src="main.js"></script>
+<script src="shop.js"></script>
+<script>
+  // Build subcategory pills
+  const subBar = document.getElementById('subcatBar');
+  subBar.innerHTML = SUBCATS.gps.map(s => `<button class="subcat-pill${s.id==='all'?' active':''}" data-sub="${s.id}">${s.label}</button>`).join('');
+
+  // SVG icons for hero-product specs
+  const ICON_LIGHTNING = '<svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  const ICON_SHIELD = '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M2 2l20 20" stroke-linecap="round"/></svg>';
+  const ICON_BATTERY = '<svg viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="11" x2="6" y2="13"/><line x1="10" y1="11" x2="10" y2="13"/><line x1="14" y1="11" x2="14" y2="13"/></svg>';
+  const ICON_SWAP = '<svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>';
+
+  function applyFilter(sub) {
+    document.querySelectorAll('.subcat-pill').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
+    const heroEl = document.getElementById('heroProduct');
+    if (sub === 'all') {
+      // Show hero, exclude Stealth from grid (it's the hero already)
+      renderHeroProduct('heroProduct', 'stealth-compact', {
+        tagLabel: 'Our top pick',
+        subtitle: 'GPS Tracker · Plug & Play',
+        lead: 'No cables, no technician, no OBD port required. Place it in your vehicle or equipment and it does its job — undetectable and maintenance-free for years.',
+        specs: [
+          { icon: ICON_LIGHTNING, title: 'No installation',  sub: 'Place and done — no technician' },
+          { icon: ICON_SHIELD,    title: 'Undetectable',  sub: 'GPS-sweep & jammer proof' },
+          { icon: ICON_BATTERY,   title: 'Up to 5-year battery', sub: 'Fully autonomous' },
+          { icon: ICON_SWAP,      title: 'Easily transferable',  sub: 'Switch between vehicles' }
+        ]
+      });
+      heroEl.style.display = '';
+      renderGrid('productGrid', PRODUCTS.filter(p => p.category === 'gps' && p.id !== 'stealth-compact'));
+    } else {
+      // Hide hero when filtering, show all matching products in grid (including Stealth if relevant)
+      heroEl.innerHTML = '';
+      heroEl.style.display = 'none';
+      renderGrid('productGrid', PRODUCTS.filter(p => p.category === 'gps' && p.subcat === sub));
+    }
+  }
+
+  subBar.addEventListener('click', e => {
+    const b = e.target.closest('.subcat-pill');
+    if (b) {
+      applyFilter(b.dataset.sub);
+      history.replaceState(null,'','#'+b.dataset.sub);
+    }
+  });
+  const initial = location.hash.replace('#','') || 'all';
+  const validSub = SUBCATS.gps.find(s => s.id === initial) ? initial : 'all';
+  applyFilter(validSub);
+</script>
+</body>
+</html>

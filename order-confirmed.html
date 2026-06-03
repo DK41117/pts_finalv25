@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="description" content="Order confirmed — Precision Tech Solutions">
+<title>Order confirmed — Precision Tech Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="top-banner" role="banner">
+  <span class="top-banner-text">
+    <span class="pulse-dot"></span>
+    <span class="accent">PRECISION TECH SOLUTIONS</span>
+    <span class="sep">|</span>
+    <span class="tagline">Thank you for your order</span>
+  </span>
+</div>
+
+<div class="nav-drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<nav class="nav-drawer" id="navDrawer" aria-label="Mobile navigation" aria-hidden="true">
+  <div class="nd-label">Navigation</div>
+  <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home</a>
+  <a href="gps-trackers.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>GPS Trackers</a>
+  <a href="dashcams.html"><svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7zM2 5h13v14H2z"/></svg>Dashcams</a>
+  <a href="fleet-solutions.html"><svg viewBox="0 0 24 24"><path d="M3 17h4V7h7v10h6l-2 4H5z"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg>Fleet Solutions</a>
+  <a href="installation.html"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>Installation</a>
+  <a href="contact.html"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Contact</a>
+  <a href="cart.html"><svg viewBox="0 0 24 24"><path d="M3 3h2l3 12h12l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Cart</a>
+</nav>
+
+<nav class="topnav" aria-label="Main navigation">
+  <a href="index.html" class="logo"><img src="PTS_logo_blue.png" alt="Precision Tech Solutions" class="logo-img"></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="gps-trackers.html">GPS Trackers</a>
+    <a href="dashcams.html">Dashcams</a>
+    <a href="fleet-solutions.html">Fleet Solutions</a>
+    <a href="installation.html">Installation</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-right">
+    <a href="contact.html" class="nav-book">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Request Quote
+    </a>
+    <a href="cart.html" class="nav-cart" aria-label="Cart">
+      <svg viewBox="0 0 24 24"><path d="M3 3h2l3 12h12l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+      <span class="nav-cart-count" data-count="0">0</span>
+    </a>
+    <button class="burger" id="burgerBtn" onclick="toggleDrawer()" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="oc-wrap">
+  <div class="oc-card">
+    <div class="oc-icon">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h1>Thank you for your order!</h1>
+    <div class="oc-num" id="ocOrderId">PTS-XXXX</div>
+    <p>We've received your order of <strong id="ocTotal">€0</strong> </p>
+    <p>A confirmation has been sent to <strong id="ocEmail">u</strong>.</p>
+
+    <div class="oc-steps">
+      <h4>What happens next?</h4>
+      <ol>
+        <li>You'll receive a confirmation email within minutes.</li>
+        <li>We confirm stock and forward your order to our supplier.</li>
+        <li>Shipping follows within 1-2 business days (the Netherlands) or a few business days (Curaçao).</li>
+        <li>If needed we'll schedule the installation — we'll contact you for that.</li>
+      </ol>
+    </div>
+
+    <p style="font-size:.86rem;color:var(--text-3)">Questions about your order? Send a message via <a href="https://wa.me/59996655017" style="color:var(--cyan);font-weight:600">WhatsApp</a> or email <a href="mailto:info@precisiontsolutions.com" style="color:var(--cyan);font-weight:600">info@precisiontsolutions.com</a> — include your order number.</p>
+
+    <div class="oc-cta">
+      <a href="index.html" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        Back to Home
+      </a>
+      <a href="gps-trackers.html" class="btn-outline" style="color:var(--text);border-color:var(--border)">Continue shopping</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><img src="PTS_logo_blue.png" alt="Precision Tech Solutions" class="logo-img"></a>
+        <p>Your professional partner for GPS trackers, dashcams and complete fleet solutions — with installation.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col"><h5>Shop</h5><a href="gps-trackers.html">GPS Trackers</a><a href="dashcams.html">Dashcams</a><a href="fleet-solutions.html">Fleet Solutions</a><a href="cart.html">Cart</a></div>
+        <div class="footer-col"><h5>Service</h5><a href="installation.html">Installation</a><a href="services.html">All services</a><a href="pricing.html">Pricing</a><a href="contact.html">Request quote</a></div>
+        <div class="footer-col"><h5>Company</h5><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="https://wa.me/59996655017">WhatsApp</a><a href="mailto:info@precisiontsolutions.com">Email</a></div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span class="fl-name">Precision Tech Solutions</span>
+      <span>KVK: 93809743</span>
+      <span class="fl-sep">·</span>
+      <span>VAT: NL005044702B60</span>
+      <span class="fl-sep">·</span>
+      <a href="mailto:info@precisiontsolutions.com">info@precisiontsolutions.com</a>
+      <span class="fl-sep">·</span>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p class="footer-disclaimer">Precision Tech Solutions is a registered company providing GPS tracking and fleet management solutions.</p>
+    <div class="footer-bottom">
+      <p>© 2026 Precision Tech Solutions. All rights reserved.</p>
+      <div class="status-badge"><span class="status-dot"></span>Available for appointments</div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/59996655017" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <span class="wa-label">Chat with us</span>
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4C8.7 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</a>
+
+<script src="main.js"></script>
+<script src="shop.js"></script>
+<script>
+  // Stripe returns the customer here with ?session_id=... after paying.
+  try {
+    const params = new URLSearchParams(location.search);
+    if (params.has('session_id') && typeof saveCart === 'function') {
+      saveCart([]); // payment done — empty the cart
+    }
+    const order = JSON.parse(sessionStorage.getItem('pts_pending_order') || sessionStorage.getItem('pts_last_order') || '{}');
+    if (order.orderId) document.getElementById('ocOrderId').textContent = order.orderId;
+    if (order.total) document.getElementById('ocTotal').textContent = '€' + order.total + (order.totalXcg ? ' / XCG ' + order.totalXcg : '');
+    if (order.email) document.getElementById('ocEmail').textContent = order.email;
+  } catch(e) {}
+</script>
+</body>
+</html>

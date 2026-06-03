@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="description" content="Product details — Precision Tech Solutions.">
+<title>Product — Precision Tech Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="top-banner" role="banner">
+  <span class="top-banner-text">
+    <span class="pulse-dot"></span>
+    <span class="accent">PRECISION TECH SOLUTIONS</span>
+    <span class="sep">|</span>
+    <span class="tagline">GPS · Dashcams · Fleet Solutions</span>
+  </span>
+</div>
+
+<div class="nav-drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<nav class="nav-drawer" id="navDrawer" aria-label="Mobile navigation" aria-hidden="true">
+  <div class="nd-label">Navigation</div>
+  <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home</a>
+  <a href="gps-trackers.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>GPS Trackers</a>
+  <a href="dashcams.html"><svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7zM2 5h13v14H2z"/></svg>Dashcams</a>
+  <a href="fleet-solutions.html"><svg viewBox="0 0 24 24"><path d="M3 17h4V7h7v10h6l-2 4H5z"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg>Fleet Solutions</a>
+  <a href="installation.html"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>Installation</a>
+  <a href="contact.html"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Contact</a>
+  <a href="cart.html"><svg viewBox="0 0 24 24"><path d="M3 3h2l3 12h12l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Cart</a>
+  <a href="contact.html" class="nd-cta" onclick="closeDrawer()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Request Quote
+  </a>
+</nav>
+
+<nav class="topnav" aria-label="Main navigation">
+  <a href="index.html" class="logo"><img src="PTS_logo_blue.png" alt="Precision Tech Solutions" class="logo-img"></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="gps-trackers.html">GPS Trackers</a>
+    <a href="dashcams.html">Dashcams</a>
+    <a href="fleet-solutions.html">Fleet Solutions</a>
+    <a href="installation.html">Installation</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-right">
+    <a href="contact.html" class="nav-book">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Request Quote
+    </a>
+    <a href="cart.html" class="nav-cart" aria-label="Cart">
+      <svg viewBox="0 0 24 24"><path d="M3 3h2l3 12h12l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+      <span class="nav-cart-count" data-count="0">0</span>
+    </a>
+    <button class="burger" id="burgerBtn" onclick="toggleDrawer()" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- PRODUCT DETAIL -->
+<section id="pd-wrap">
+  <div class="pd-inner" id="pdContainer">
+    <div class="pd-breadcrumb"><a href="index.html">Home</a> · <a href="#" id="pdCatLink">Category</a> · <span id="pdNameCrumb">Product</span></div>
+    <div class="pd-grid">
+      <!-- LEFT: Image -->
+      <div class="pd-gallery">
+        <div class="pd-main-img" id="pdImgWrap">
+          <img id="pdImg" src="" alt="">
+        </div>
+      </div>
+      <!-- RIGHT: Info -->
+      <div class="pd-info">
+        <div class="pd-cat" id="pdCat">Category</div>
+        <h1 id="pdName">Product</h1>
+        <div class="pd-rating">
+          <span class="pc-stars" id="pdStars">★★★★★</span>
+          <span id="pdRating">5.0</span>
+          <span style="opacity:.5">·</span>
+          <span id="pdReviews">0 reviews</span>
+        </div>
+        <div class="pd-price" id="pdPriceBox"><span id="pdPrice">€0</span> <span id="pdPriceWas" style="display:none;font-size:1.1rem;color:var(--text-3);text-decoration:line-through;font-weight:500;margin-left:8px"></span></div>
+        <div class="pd-stock" id="pdStock">In stock</div>
+        <div class="pd-delivery-note" id="pdDelivery"></div>
+        <div class="vat-note">Prices excl. VAT · Monthly subscription required per vehicle (see Pricing)</div>
+        <!-- TIERED SUBSCRIPTION BOX (shown only for products with a subscription) -->
+        <div class="pd-sub" id="pdSubBox" style="display:none">
+          <div class="pd-sub-head">
+            <div class="pd-sub-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5v5l3 2"/></svg>
+              Tracking subscription
+            </div>
+            <div class="market-toggle" id="pdMarketToggle" role="group" aria-label="Choose market">
+              <button type="button" data-mkt="nl" class="mt-btn">🇳🇱 NL</button>
+              <button type="button" data-mkt="cw" class="mt-btn">🇨🇼 CW</button>
+            </div>
+          </div>
+          <div class="pd-sub-live">
+            <span class="pd-sub-amt" id="pdSubAmt">€6,90</span>
+            <span class="pd-sub-pm">/ vehicle / month</span>
+            <span class="pd-sub-forqty" id="pdSubForQty"></span>
+          </div>
+          <div class="pd-sub-tiers" id="pdSubTiers"></div>
+          <div class="pd-sub-note" id="pdSubNote"></div>
+        </div>
+        <!-- FLEX SUBSCRIPTION CALLOUT (shown for GPS trackers) -->
+        <div class="pd-flex-sub" id="pdFlexSub" style="display:none">
+          <div class="pd-flex-sub-icon">
+            <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </div>
+          <div class="pd-flex-sub-text">
+            <strong>No fixed subscription fees</strong>
+            Account directly through us. If you don't connect the tracker, you pay no subscription that month. Pause and activate whenever you want — perfect for seasonal use.
+          </div>
+        </div>
+        <p class="pd-desc" id="pdDesc">Description...</p>
+        <ul class="pd-bullets" id="pdBullets"></ul>
+        <div class="pd-cart-row">
+          <div class="pd-qty">
+            <button onclick="adjustQty(-1)" aria-label="Decrease">−</button>
+            <input type="number" id="pdQty" value="1" min="1" max="99">
+            <button onclick="adjustQty(1)" aria-label="Increase">+</button>
+          </div>
+          <button class="pd-add" id="pdAddBtn" onclick="addProductToCart()">
+            <svg viewBox="0 0 24 24"><path d="M3 3h2l3 12h12l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+            <span id="pdAddText">Add to Cart</span>
+          </button>
+        </div>
+        <!-- PAYMENT METHODS ACCEPTED -->
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 0 4px;border-bottom:1px solid var(--border)">
+          <span style="font-size:.78rem;color:var(--text-3);font-weight:600;margin-right:4px">Pay securely with:</span>
+          <span class="brand-chip brand-ideal"><span class="brand-ideal-i">i</span><span class="brand-ideal-deal">DEAL</span></span>
+          <span class="brand-chip brand-bancontact">Bancontact</span>
+          <span class="brand-chip brand-visa">VISA</span>
+          <span class="brand-chip brand-mastercard">MC</span>
+          <span class="brand-chip brand-applepay">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 12.04c-.03-3.07 2.51-4.55 2.62-4.62-1.43-2.09-3.66-2.38-4.46-2.41-1.9-.19-3.7 1.12-4.66 1.12-.97 0-2.45-1.09-4.03-1.06-2.07.03-3.98 1.21-5.05 3.05-2.15 3.74-.55 9.27 1.55 12.31 1.03 1.49 2.25 3.16 3.84 3.1 1.55-.06 2.13-1 4-1 1.87 0 2.4 1 4.03.97 1.67-.03 2.72-1.51 3.74-3 1.18-1.72 1.66-3.39 1.69-3.48-.04-.02-3.24-1.24-3.27-4.98zM14.05 3.07c.85-1.04 1.43-2.48 1.27-3.92-1.23.05-2.72.82-3.6 1.85-.79.91-1.49 2.38-1.3 3.78 1.38.11 2.78-.7 3.63-1.71z"/></svg>
+            Pay
+          </span>
+          <span class="brand-chip brand-googlepay">
+            <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M12.5 11v3.4h4.7c-.2 1.2-1.4 3.5-4.7 3.5-2.8 0-5.1-2.3-5.1-5.2s2.3-5.2 5.1-5.2c1.6 0 2.7.7 3.3 1.3l2.2-2.2C16.6 5.3 14.7 4.5 12.5 4.5 8.4 4.5 5 7.9 5 12s3.4 7.5 7.5 7.5c4.3 0 7.2-3 7.2-7.3 0-.5-.1-.9-.1-1.2h-7.1z"/></svg>
+            Pay
+          </span>
+        </div>
+        <!-- TRUST BADGES -->
+        <div class="pd-trust">
+          <div class="pd-trust-item">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <span>Secure payment</span>
+          </div>
+          <div class="pd-trust-item">
+            <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <span>Fast shipping</span>
+          </div>
+          <div class="pd-trust-item">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+            <span>Support available</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="reviews-block">
+      <div class="reviews-head">
+        <h3>Customer reviews</h3>
+        <div class="reviews-avg">
+          <span class="pc-stars" id="pdAvgStars">★★★★★</span>
+          <span class="reviews-avg-num" id="pdAvgNum">5.0</span>
+          <span style="color:var(--text-3);font-size:.8rem">· <span id="pdReviewsTotal">0</span> reviews</span>
+        </div>
+      </div>
+      <div class="reviews-list" id="pdReviewsList"></div>
+    </div>
+  </div>
+
+  <!-- NOT FOUND STATE -->
+  <div class="pd-inner" id="pdNotFound" style="display:none;text-align:center;padding:60px 20px">
+    <h2 style="margin-bottom:1rem">Product not found</h2>
+    <p class="lead center" style="margin-bottom:2rem">The product you're looking for doesn't exist or is no longer available.</p>
+    <a href="gps-trackers.html" class="btn-primary">View all products</a>
+  </div>
+</section>
+
+<!-- STICKY ADD-TO-CART (mobile) -->
+<div class="sticky-add" id="stickyAdd">
+  <div class="sa-price" id="saPrice">€0</div>
+  <button class="pd-add" onclick="addProductToCart()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l3 12h12l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+    Add to Cart
+  </button>
+</div>
+
+<!-- RELATED PRODUCTS -->
+<section class="shop-sec alt">
+  <div class="shop-sec-inner">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <div class="tag fade-up">Similar products</div>
+        <h2 class="fade-up d1">You may also like</h2>
+      </div>
+    </div>
+    <div class="product-grid cols-4" id="relatedGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><img src="PTS_logo_blue.png" alt="Precision Tech Solutions" class="logo-img"></a>
+        <p>Your professional partner for GPS trackers, dashcams and complete fleet solutions — with installation.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col"><h5>Shop</h5><a href="gps-trackers.html">GPS Trackers</a><a href="dashcams.html">Dashcams</a><a href="fleet-solutions.html">Fleet Solutions</a><a href="cart.html">Cart</a></div>
+        <div class="footer-col"><h5>Service</h5><a href="installation.html">Installation</a><a href="services.html">All services</a><a href="pricing.html">Pricing</a><a href="contact.html">Request quote</a></div>
+        <div class="footer-col"><h5>Company</h5><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="https://wa.me/59996655017">WhatsApp</a><a href="mailto:info@precisiontsolutions.com">Email</a></div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span class="fl-name">Precision Tech Solutions</span>
+      <span>KVK: 93809743</span>
+      <span class="fl-sep">·</span>
+      <span>VAT: NL005044702B60</span>
+      <span class="fl-sep">·</span>
+      <a href="mailto:info@precisiontsolutions.com">info@precisiontsolutions.com</a>
+      <span class="fl-sep">·</span>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p class="footer-disclaimer">Precision Tech Solutions is a registered company providing GPS tracking and fleet management solutions.</p>
+    <div class="footer-bottom">
+      <p>© 2026 Precision Tech Solutions. All rights reserved.</p>
+      <div class="status-badge"><span class="status-dot"></span>Available for appointments</div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/59996655017" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <span class="wa-label">Chat with us</span>
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4C8.7 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</a>
+
+<script src="main.js"></script>
+<script src="shop.js"></script>
+<script>
+  // ─── Demo reviews (per product, generated from product data) ───
+  const REVIEW_TEMPLATES = [
+    { name: 'Mark V.', date: '3 weeks ago', text: 'Fast delivery, installation was simple. App works flawlessly on iOS. Recommended.' },
+    { name: 'Linda B.', date: '1 month ago', text: 'Called for advice first, got an honest explanation of what I did and didn\'t need. I appreciate that.' },
+    { name: 'Jeroen K.', date: '2 months ago', text: 'Hardware works as promised, support responds within a few hours. Great choice.' },
+    { name: 'Sanne D.', date: '6 weeks ago', text: 'Better than the no-name brand I had before. Tracking is accurate and alerts are reliable.' },
+    { name: 'Robert M.', date: '2 weken geleden', text: 'Installation via PTS — netjes weggewerkt, niets zichtbaar. Professional werk.' },
+    { name: 'Kim P.', date: '5 days ago', text: 'Fleet dashboard is clear and organized. We now have 12 in our rental fleet.' }
+  ];
+
+  // ─── Read product ID from URL ───
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const product = PRODUCTS.find(p => p.id === id);
+
+  if (!product) {
+    document.getElementById('pdContainer').style.display = 'none';
+    document.getElementById('pdNotFound').style.display = 'block';
+    document.getElementById('stickyAdd').style.display = 'none';
+  } else {
+    document.title = product.name + ' — Precision Tech Solutions';
+
+    // Image
+    const img = document.getElementById('pdImg');
+    img.src = product.img;
+    img.alt = product.name;
+    if (product.imgCover) document.getElementById('pdImgWrap').classList.add('cover');
+
+    // Category link
+    const catLabel = product.category === 'gps' ? 'GPS Trackers' : product.category === 'dashcam' ? 'Dashcams' : 'Bundles';
+    const catHref = product.category === 'gps' ? 'gps-trackers.html' : product.category === 'dashcam' ? 'dashcams.html' : 'fleet-solutions.html';
+    document.getElementById('pdCatLink').textContent = catLabel;
+    document.getElementById('pdCatLink').href = catHref;
+    document.getElementById('pdCat').textContent = catLabel.toUpperCase();
+    document.getElementById('pdNameCrumb').textContent = product.name;
+
+    // Name & price
+    document.getElementById('pdName').textContent = product.name;
+    document.getElementById('pdPrice').innerHTML = priceLabelFor(product);
+    document.getElementById('saPrice').innerHTML = priceLabelFor(product);
+    if (product.priceWas) {
+      const pw = document.getElementById('pdPriceWas');
+      pw.style.display = 'inline';
+      pw.textContent = fmtEur(product.priceWas);
+    }
+
+    // Stock + delivery (Curaçao vs Netherlands)
+    const stockEl = document.getElementById('pdStock');
+    stockEl.textContent = stockLabel(product);
+    if (!product.inStockCw) stockEl.classList.add('to-order');
+    document.getElementById('pdDelivery').textContent = deliveryNote(product);
+
+    // Rating
+    const fullStars = Math.floor(product.rating);
+    const half = product.rating % 1 >= 0.5;
+    const stars = '★'.repeat(fullStars) + (half ? '½' : '');
+    document.getElementById('pdStars').textContent = stars;
+    document.getElementById('pdRating').textContent = product.rating.toFixed(1);
+    document.getElementById('pdReviews').textContent = product.reviews + ' reviews';
+    document.getElementById('pdAvgStars').textContent = stars;
+    document.getElementById('pdAvgNum').textContent = product.rating.toFixed(1);
+    document.getElementById('pdReviewsTotal').textContent = product.reviews;
+
+    // Description + bullets
+    document.getElementById('pdDesc').textContent = product.desc;
+    document.getElementById('pdBullets').innerHTML = product.bullets.map(b =>
+      `<li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>${b}</li>`
+    ).join('');
+
+    // Subscription box + flex callout — only for products that carry a subscription
+    if (hasSub(product)) {
+      document.getElementById('pdSubBox').style.display = 'block';
+      document.getElementById('pdFlexSub').style.display = 'flex';
+      initSubBox();
+    }
+
+    // Reviews — show 3 with the right vibe
+    const slice = REVIEW_TEMPLATES.slice(0, 3);
+    document.getElementById('pdReviewsList').innerHTML = slice.map(r => `
+      <div class="review-card fade-up">
+        <div class="review-head">
+          <div>
+            <div class="review-name">${r.name}</div>
+            <div class="pc-stars" style="font-size:.85rem">${stars}</div>
+          </div>
+          <div class="review-date">${r.date}</div>
+        </div>
+        <div class="review-text">${r.text}</div>
+      </div>
+    `).join('');
+
+    // Related products: same category, exclude self, take 4
+    const related = PRODUCTS.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+    renderGrid('relatedGrid', related);
+
+    // Sticky add-to-cart on mobile
+    document.body.classList.add('has-sticky-add');
+    // Show sticky after scrolling past the main add button
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('pdAddBtn');
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const sticky = document.getElementById('stickyAdd');
+      if (rect.bottom < 0) sticky.classList.add('show');
+      else sticky.classList.remove('show');
+    }, { passive: true });
+  }
+
+  // ─── Subscription box (tiers + live price, responds to qty + market) ───
+  function renderSubBox() {
+    const box = document.getElementById('pdSubBox');
+    if (!box || box.style.display === 'none') return;
+    const m = getMarket();
+    const qty = Math.max(1, parseInt(document.getElementById('pdQty').value, 10) || 1);
+    const tiers = SUB_TIERS[m];
+
+    // toggle active state
+    document.querySelectorAll('#pdMarketToggle .mt-btn').forEach(b =>
+      b.classList.toggle('active', b.dataset.mkt === m));
+
+    // live price for current qty
+    const unit = subUnitPrice(qty, m);
+    document.getElementById('pdSubAmt').textContent = fmtMonthly(unit, m);
+    document.getElementById('pdSubForQty').textContent =
+      qty > 1 ? `· your price for ${qty} units` : '';
+
+    // tier list with the active bracket highlighted
+    let prevMax = 0;
+    document.getElementById('pdSubTiers').innerHTML = tiers.brackets.map(b => {
+      const label = b.upTo === Infinity
+        ? `${prevMax + 1}+ vehicles`
+        : (prevMax + 1 === b.upTo ? `${b.upTo} vehicle` : `${prevMax + 1} – ${b.upTo} vehicles`);
+      const active = qty > prevMax && qty <= b.upTo;
+      prevMax = b.upTo === Infinity ? prevMax : b.upTo;
+      return `<div class="pd-sub-tier${active ? ' active' : ''}">`
+        + `<span>${label}</span><span class="pd-sub-tier-amt">${fmtMonthly(b.price, m)} <small>/m</small></span>`
+        + `</div>`;
+    }).join('');
+
+    document.getElementById('pdSubNote').textContent = tiers.note;
+  }
+  function initSubBox() {
+    document.querySelectorAll('#pdMarketToggle .mt-btn').forEach(btn => {
+      btn.addEventListener('click', () => { setMarket(btn.dataset.mkt); renderSubBox(); });
+    });
+    const q = document.getElementById('pdQty');
+    if (q) q.addEventListener('input', renderSubBox);
+    renderSubBox();
+  }
+
+  // ─── Qty controls + add to cart ───
+  function adjustQty(delta) {
+    const inp = document.getElementById('pdQty');
+    let v = parseInt(inp.value, 10) || 1;
+    v = Math.max(1, Math.min(99, v + delta));
+    inp.value = v;
+    renderSubBox();
+  }
+  function addProductToCart() {
+    if (!product) return;
+    const qty = Math.max(1, parseInt(document.getElementById('pdQty').value, 10) || 1);
+    addToCart(product.id, qty);
+    // Animate the button briefly
+    const btn = document.getElementById('pdAddBtn');
+    const txt = document.getElementById('pdAddText');
+    const orig = txt.textContent;
+    btn.classList.add('added');
+    txt.textContent = 'Added ✓';
+    setTimeout(() => { btn.classList.remove('added'); txt.textContent = orig; }, 1800);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="description" content="Fleet Solutions for transport, rental and construction companies. Complete tracking, dashcam and management solutions for your fleet.">
+<title>Fleet Solutions — Precision Tech Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="top-banner" role="banner">
+  <span class="top-banner-text">
+    <span class="pulse-dot"></span>
+    <span class="accent">PRECISION TECH SOLUTIONS</span>
+    <span class="sep">|</span>
+    <span class="tagline">GPS · Dashcams · Fleet Solutions</span>
+  </span>
+</div>
+
+<div class="nav-drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<nav class="nav-drawer" id="navDrawer" aria-label="Mobile navigation" aria-hidden="true">
+  <div class="nd-label">Navigation</div>
+  <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home</a>
+  <a href="gps-trackers.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>GPS Trackers</a>
+  <a href="dashcams.html"><svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7zM2 5h13v14H2z"/></svg>Dashcams</a>
+  <a href="fleet-solutions.html" class="active"><svg viewBox="0 0 24 24"><path d="M3 17h4V7h7v10h6l-2 4H5z"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg>Fleet Solutions</a>
+  <a href="installation.html"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>Installation</a>
+  <a href="contact.html"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Contact</a>
+  <a href="cart.html"><svg viewBox="0 0 24 24"><path d="M3 3h2l3 12h12l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Cart</a>
+  <a href="contact.html" class="nd-cta" onclick="closeDrawer()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Request Quote
+  </a>
+</nav>
+
+<nav class="topnav" aria-label="Main navigation">
+  <a href="index.html" class="logo"><img src="PTS_logo_blue.png" alt="Precision Tech Solutions" class="logo-img"></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="gps-trackers.html">GPS Trackers</a>
+    <a href="dashcams.html">Dashcams</a>
+    <a href="fleet-solutions.html" class="active">Fleet Solutions</a>
+    <a href="installation.html">Installation</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-right">
+    <a href="contact.html" class="nav-book">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Request Quote
+    </a>
+    <a href="cart.html" class="nav-cart" aria-label="Cart">
+      <svg viewBox="0 0 24 24"><path d="M3 3h2l3 12h12l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+      <span class="nav-cart-count" data-count="0">0</span>
+    </a>
+    <button class="burger" id="burgerBtn" onclick="toggleDrawer()" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="cat-hero">
+  <div class="ch-bg"></div>
+  <div class="cat-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a> <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg> <span>Fleet Solutions</span></div>
+    <h1>Fleet Solutions — <em>full control</em></h1>
+    <p>For fleet managers, rental companies and transport businesses. We combine tracking, telemetry and camera in one central dashboard — with installation, training and ongoing support.</p>
+  </div>
+</section>
+
+<!-- FLEXIBLE SUBSCRIPTION — KEY USP -->
+<section id="flex-sub">
+  <div class="fxs-bg"></div>
+  <div class="fxs-grid"></div>
+  <div class="fxs-inner">
+    <div>
+      <div class="fxs-eyebrow">Made for rental fleets</div>
+      <h2>Pay only when you <em>actually track.</em></h2>
+      <p class="fxs-lead">A fleet doesn't always run at full capacity. Campers sit idle in winter, construction equipment between projects, agricultural equipment is used seasonally. At PTS we set up the tracker account directly for you — meaning you pay no fixed subscription fees when the tracker is inactive. Pause in low season, activate in high season, and save hundreds of euros per vehicle per year.</p>
+      <div class="fxs-points">
+        <div class="fxs-point">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>No long contracts.</strong> We manage the account for you — cancel or pause whenever you want.</span>
+        </div>
+        <div class="fxs-point">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>Pay-as-you-track.</strong> Tracker not connected = no cost that month. No fine print.</span>
+        </div>
+        <div class="fxs-point">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>Scalable per vehicle.</strong> Easily add or remove as your fleet expands and contracts with the season.</span>
+        </div>
+      </div>
+    </div>
+    <div class="fxs-card">
+      <div class="fxs-card-head">
+        <div class="fxs-card-icon">
+          <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </div>
+        <div>
+          <h4>Example: camper rental company</h4>
+          <p>12 vehicles — active Mar-Oct, paused Nov-Feb</p>
+        </div>
+      </div>
+      <div class="fxs-months">
+        <div class="fxs-month paused"><div class="fxs-month-mo">Jan</div>€0</div>
+        <div class="fxs-month paused"><div class="fxs-month-mo">Feb</div>€0</div>
+        <div class="fxs-month active"><div class="fxs-month-mo">Mar</div>€7.90</div>
+        <div class="fxs-month active"><div class="fxs-month-mo">Apr</div>€7.90</div>
+        <div class="fxs-month active"><div class="fxs-month-mo">May</div>€7.90</div>
+        <div class="fxs-month active"><div class="fxs-month-mo">Jun</div>€7.90</div>
+        <div class="fxs-month active"><div class="fxs-month-mo">Jul</div>€7.90</div>
+        <div class="fxs-month active"><div class="fxs-month-mo">Aug</div>€7.90</div>
+        <div class="fxs-month active"><div class="fxs-month-mo">Sep</div>€7.90</div>
+        <div class="fxs-month active"><div class="fxs-month-mo">Oct</div>€7.90</div>
+        <div class="fxs-month paused"><div class="fxs-month-mo">Nov</div>€0</div>
+        <div class="fxs-month paused"><div class="fxs-month-mo">Dec</div>€0</div>
+      </div>
+      <div class="fxs-legend">
+        <div class="fxs-legend-item"><span class="fxs-legend-dot active"></span>Active</div>
+        <div class="fxs-legend-item"><span class="fxs-legend-dot paused"></span>Paused · €0</div>
+      </div>
+      <div class="fxs-compare">
+        <div class="fxs-compare-row dim"><span>Standard subscription (12 mo)</span><span>€94.80</span></div>
+        <div class="fxs-compare-row"><span>With PTS (8 active mo)</span><span>€63.20</span></div>
+      </div>
+      <div class="fxs-saving">
+        <div>
+          <div class="fxs-saving-label">You save per vehicle</div>
+          <div style="font-size:.78rem;color:rgba(255,255,255,.55);margin-top:3px">12 vehicles × €31.60 = <strong style="color:#fff">€379 per year</strong></div>
+        </div>
+        <div class="fxs-saving-amount">€31.60</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS GRID -->
+<section class="shop-sec">
+  <div class="shop-sec-inner">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <div class="tag fade-up">For whom</div>
+        <h2 class="fade-up d1">Four solutions, one partner</h2>
+      </div>
+    </div>
+    <div class="why-grid" style="margin-top:1rem">
+      <div class="why-card fade-up" style="background:#fff;border-color:var(--border)">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M3 17h4V7h7v10h6l-2 4H5z"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg></div>
+        <h3 style="color:var(--text)">Transport &amp; logistiek</h3>
+        <p style="color:var(--text-3)">Tachograph integration, driving/rest time compliance, fuel monitoring and multi-camera systems for your trucks.</p>
+      </div>
+      <div class="why-card fade-up d1" style="background:#fff;border-color:var(--border)">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 012 12V8a5 5 0 015-5h10a5 5 0 015 5v4a5 5 0 01-5 5h-2"/><path d="M15 21l-3-3-3 3"/></svg></div>
+        <h3 style="color:var(--text)">Rental &amp; lease</h3>
+        <p style="color:var(--text-3)">Anti-theft protection, remote engine immobilization and mileage tracking. Our customers include rental companies in the Netherlands, Belgium and Curaçao.</p>
+      </div>
+      <div class="why-card fade-up d2" style="background:#fff;border-color:var(--border)">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M2 13h6l2-3 4 6 2-3h6"/></svg></div>
+        <h3 style="color:var(--text)">Construction &amp; machinery</h3>
+        <p style="color:var(--text-3)">Stealth trackers for excavators, cranes and generators. Autonomous, undetectable, easily transferable.</p>
+      </div>
+      <div class="why-card fade-up d3" style="background:#fff;border-color:var(--border)">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3 style="color:var(--text)">Courier &amp; taxi</h3>
+        <p style="color:var(--text-3)">4G dashcams with live streaming, trip logging and passenger safety. With lower insurance premiums.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUNDLES -->
+<section class="shop-sec alt">
+  <div class="shop-sec-inner">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <div class="tag fade-up">Bundles</div>
+        <h2 class="fade-up d1">Complete fleet packages</h2>
+      </div>
+    </div>
+    <div class="bundle-grid" id="bundleGrid"></div>
+  </div>
+</section>
+
+<!-- TOP FLEET PRODUCTS -->
+<section class="shop-sec">
+  <div class="shop-sec-inner">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <div class="tag fade-up">Fleet-ready trackers</div>
+        <h2 class="fade-up d1">Suitable for fleets</h2>
+      </div>
+      <div class="sec-head-right fade-up d2">
+        <a href="gps-trackers.html#rental">All fleet trackers <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <div class="product-grid cols-4" id="fleetGrid"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="why-pts">
+  <div class="pts-bg"></div>
+  <div class="why-inner">
+    <div class="why-head">
+      <div class="tag center fade-up">More than 50 vehicles?</div>
+      <h2 class="fade-up d1">Request a fleet quote</h2>
+      <p class="fade-up d2">For larger fleets we build a custom package with tiered pricing, fleet dashboard, installation planning and 24/7 support.</p>
+    </div>
+    <div style="text-align:center">
+      <a href="contact.html" class="btn-primary fade-up d3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Request fleet quote
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><img src="PTS_logo_blue.png" alt="Precision Tech Solutions" class="logo-img"></a>
+        <p>Your professional partner for GPS trackers, dashcams and complete fleet solutions — with installation.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Shop</h5>
+          <a href="gps-trackers.html">GPS Trackers</a>
+          <a href="dashcams.html">Dashcams</a>
+          <a href="fleet-solutions.html">Fleet Solutions</a>
+          <a href="cart.html">Cart</a>
+        </div>
+        <div class="footer-col">
+          <h5>Service</h5>
+          <a href="installation.html">Installation</a>
+          <a href="services.html">All services</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="contact.html">Request quote</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="about.html">About us</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://wa.me/59996655017">WhatsApp</a>
+          <a href="mailto:info@precisiontsolutions.com">Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span class="fl-name">Precision Tech Solutions</span>
+      <span>KVK: 93809743</span>
+      <span class="fl-sep">·</span>
+      <span>VAT: NL005044702B60</span>
+      <span class="fl-sep">·</span>
+      <a href="mailto:info@precisiontsolutions.com">info@precisiontsolutions.com</a>
+      <span class="fl-sep">·</span>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p class="footer-disclaimer">Precision Tech Solutions is a registered company providing GPS tracking and fleet management solutions.</p>
+    <div class="footer-bottom">
+      <p>© 2026 Precision Tech Solutions. All rights reserved.</p>
+      <div class="status-badge"><span class="status-dot"></span>Available for appointments</div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/59996655017" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <span class="wa-label">Chat with us</span>
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4C8.7 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</a>
+
+<script src="main.js"></script>
+<script src="shop.js"></script>
+<script>
+  renderGrid('bundleGrid', PRODUCTS.filter(p => p.category === 'bundle'), true);
+  renderGrid('fleetGrid', PRODUCTS.filter(p => ['wired-connect-4g','tacho-4g','trailer-4g','dashcam-fx10-pro-4k'].includes(p.id)));
+</script>
+</body>
+</html>
