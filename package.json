@@ -4,6 +4,7 @@
   "private": true,
   "description": "Precision Tech Solutions — static site + Stripe checkout (one-off + monthly subscription) + quote form",
   "dependencies": {
+    "@vercel/speed-insights": "^2.0.0",
     "stripe": "^22.0.0"
   }
 }
